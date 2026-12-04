@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyanish Academy (Formerly Incredible Academy) | Best Competitive Exam Coaching in Ranchi</title>
+    <meta name="description" content="4.9★ Google Rated Coaching Institute in Ranchi for Bank (IBPS, SBI, RRB), SSC (CGL, CHSL, MTS, GD), Railway (NTPC, Group D, ALP), and JSSC & Jharkhand State Exams.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0B2447',      // Deep Navy Blue
+                            royal: '#19376D',     // Secondary Royal Blue
+                            light: '#F0F5FA',     // Soft Ice Blue Tint
+                            amber: '#F59E0B',     // Rich Amber
+                            gold: '#D97706',      // Deep Gold Hover
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Custom Scrollbar for Notice Board */
+        .notice-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .notice-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+        .notice-scroll::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-amber selection:text-brand-blue">
+
+    <!-- 1. TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-amber text-brand-blue text-xs sm:text-sm font-semibold py-2 px-4 text-center relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 bg-brand-blue text-white text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-bold">
+                <i class="fa-solid fa-bullhorn text-brand-amber"></i> Official Update
+            </span>
+            <span>
+                <strong>Incredible Academy</strong> is now merged into <strong>Gyanish Academy</strong>! Admissions open for New Foundation & Target Batches at Lalpur & Simaliya.
+            </span>
+            <a href="#admission-form" class="underline font-bold hover:text-white transition-colors whitespace-nowrap">
+                Enroll Now &rarr;
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-brand-blue flex items-center justify-center text-brand-amber shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl sm:text-2xl text-brand-blue tracking-tight block leading-none">
+                            Gyanish <span class="text-brand-gold">Academy</span>
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-medium text-slate-500 block mt-1">
+                            (Formerly Incredible Academy)
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-700">
+                    <a href="#home" class="hover:text-brand-blue font-semibold transition-colors">Home</a>
+                    <a href="#courses" class="hover:text-brand-blue font-semibold transition-colors">Courses</a>
+                    <a href="#why-us" class="hover:text-brand-blue font-semibold transition-colors">Why Choose Us</a>
+                    <a href="#branches" class="hover:text-brand-blue font-semibold transition-colors">Branches</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#admission-form" onclick="prefillCourse('Free Demo Class')" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-royal text-white font-heading font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg shadow-md hover:shadow-lg transition-all border-b-2 border-brand-amber">
+                        <i class="fa-solid fa-calendar-check text-brand-amber"></i>
+                        <span>Book Free Demo</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-brand-blue hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-blue">Home</a>
+            <a href="#courses" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-blue">Courses Offered</a>
+            <a href="#why-us" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-blue">Why Choose Us</a>
+            <a href="#branches" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-brand-light hover:text-brand-blue">Ranchi Branches</a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION WITH LIVE NOTICE BOARD -->
+    <section id="home" class="relative bg-gradient-to-br from-brand-blue via-brand-royal to-brand-blue text-white overflow-hidden py-14 lg:py-20">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Column: Institute Headline & Trust Badge -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Google Rating Pill -->
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-300">
+                        <span class="flex items-center text-brand-amber">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span class="text-white">4.9★ Google Rated Coaching Institute in Ranchi</span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-tight tracking-tight">
+                        Turn Your Government Job Dream Into Reality With <span class="text-brand-amber">Gyanish Academy</span>
+                    </h1>
+
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Building on the legacy of <strong>Incredible Academy</strong>, we deliver result-oriented classroom coaching, exam-level mock tests, and personalized mentorship in Ranchi for <strong>Bank, SSC, Railway, and JSSC</strong> aspirants.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#admission-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-amber hover:bg-brand-gold text-brand-blue font-heading font-extrabold px-7 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5">
+                            <span>Apply for Admission</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#courses" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-7 py-3.5 rounded-xl transition-all">
+                            <i class="fa-solid fa-book-open text-brand-amber"></i>
+                            <span>Explore Courses</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Branch Indicators -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-brand-amber"></i> Hariom Tower, Lalpur
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-brand-amber"></i> Simaliya, Ranchi
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live 'Latest Batch & Exam Updates' Notice Board -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
+                            <div class="flex items-center gap-2.5">
+                                <span class="relative flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-amber opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-amber"></span>
+                                </span>
+                                <h2 class="font-heading font-bold text-lg text-white">Latest Batch &amp; Exam Updates</h2>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-brand-amber text-brand-blue px-2.5 py-0.5 rounded">
+                                Live Notice
+                            </span>
+                        </div>
+
+                        <!-- Scrollable Notice Items -->
+                        <div class="space-y-3.5 max-h-72 overflow-y-auto pr-1 notice-scroll">
+                            <!-- Notice 1 -->
+                            <div class="bg-brand-blue/70 border border-white/10 rounded-xl p-3.5 hover:border-brand-amber/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="text-brand-amber font-bold uppercase">New Foundation Batch</span>
+                                    <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[10px] font-semibold">Seats Filling Fast</span>
+                                </div>
+                                <p class="text-sm font-medium text-white">SSC (CGL / CHSL / GD) &amp; Bank Combined Morning Batch starting Monday at <strong>Lalpur Branch</strong>.</p>
+                            </div>
+
+                            <!-- Notice 2 -->
+                            <div class="bg-brand-blue/70 border border-white/10 rounded-xl p-3.5 hover:border-brand-amber/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="text-brand-amber font-bold uppercase">Jharkhand Special</span>
+                                    <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-[10px] font-semibold">Admission Open</span>
+                                </div>
+                                <p class="text-sm font-medium text-white">Dedicated JSSC CGL, Jharkhand Police &amp; State Exams Target Batch at <strong>Lalpur &amp; Simaliya</strong>.</p>
+                            </div>
+
+                            <!-- Notice 3 -->
+                            <div class="bg-brand-blue/70 border border-white/10 rounded-xl p-3.5 hover:border-brand-amber/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="text-brand-amber font-bold uppercase">Railway Special</span>
+                                    <span class="bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded text-[10px] font-semibold">New Timing</span>
+                                </div>
+                                <p class="text-sm font-medium text-white">RRB NTPC, Group D &amp; ALP Science + Math Booster Batch starting this week.</p>
+                            </div>
+
+                            <!-- Notice 4 -->
+                            <div class="bg-brand-blue/70 border border-white/10 rounded-xl p-3.5 hover:border-brand-amber/60 transition-colors">
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="text-brand-amber font-bold uppercase">Sunday Mock Test</span>
+                                    <span class="bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded text-[10px] font-semibold">Open For All</span>
+                                </div>
+                                <p class="text-sm font-medium text-white">Weekly Offline Speed Test &amp; Doubt Clearing Session every Sunday at 10:00 AM.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+                            <span>Free 3-Day Demo Classes Available</span>
+                            <a href="#admission-form" class="text-brand-amber font-bold hover:underline">Register Now &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 'WHY CHOOSE US' STATS BAR -->
+    <section id="why-us" class="relative z-20 -mt-7 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                
+                <!-- Stat 1: 4.9★ Rating -->
+                <div class="flex items-center gap-4 pt-2 md:pt-0">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-brand-gold shrink-0">
+                        <i class="fa-solid fa-star text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-blue">4.9★ Rating</div>
+                        <p class="text-sm text-slate-600 font-medium">Top-rated on Google by Ranchi students</p>
+                    </div>
+                </div>
+
+                <!-- Stat 2: Weekly Mock Tests -->
+                <div class="flex items-center gap-4 pt-6 md:pt-0 md:pl-8">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-brand-blue shrink-0">
+                        <i class="fa-solid fa-file-pen text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-blue">Weekly Mock Tests</div>
+                        <p class="text-sm text-slate-600 font-medium">Latest TCS/IBPS pattern speed &amp; accuracy tests</p>
+                    </div>
+                </div>
+
+                <!-- Stat 3: 2 Ranchi Centers -->
+                <div class="flex items-center gap-4 pt-6 md:pt-0 md:pl-8">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-brand-gold shrink-0">
+                        <i class="fa-solid fa-building-columns text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-blue">2 Ranchi Centers</div>
+                        <p class="text-sm text-slate-600 font-medium">Conveniently located at Lalpur &amp; Simaliya</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 4-COLUMN COURSE CARDS SECTION -->
+    <section id="courses" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-brand-gold font-bold text-xs sm:text-sm uppercase tracking-widest">Focused Exam Preparation</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-blue mt-2">
+                Courses Offered at Gyanish Academy
+            </h2>
+            <p class="text-slate-600 mt-3 text-base">
+                Structured classroom batches with updated study material, shortcut tricks, bilingual notes, and personal doubt-clearing sessions.
+            </p>
+        </div>
+
+        <!-- 4-Column Responsive Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+            
+            <!-- Course Card 1: Bank -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-brand-amber transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-brand-blue text-brand-amber flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-brand-blue px-2.5 py-1 rounded mb-2">
+                        Prelims + Mains + Interview
+                    </span>
+                            <h3 class="font-heading font-extrabold text-xl text-brand-blue mb-2">
+                        Bank Exams
+                    </h3>
+                    <p class="text-sm font-semibold text-brand-gold mb-3">
+                        IBPS PO/Clerk, SBI PO/Clerk, RRB
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Master Data Interpretation, High-Level Reasoning Puzzles, Banking Awareness, and English comprehension with speed drills.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100">
+                    <a href="#admission-form" onclick="prefillCourse('Bank (IBPS, SBI, RRB)')" class="w-full inline-flex items-center justify-between text-sm font-bold text-brand-blue group-hover:text-brand-gold transition-colors">
+                        <span>Syllabus &amp; Fee Inquiry</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Course Card 2: SSC -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-brand-amber transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-brand-blue text-brand-amber flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-brand-gold px-2.5 py-1 rounded mb-2">
+                        Tier-I &amp; Tier-II Complete
+                    </span>
+                    <h3 class="font-heading font-extrabold text-xl text-brand-blue mb-2">
+                        SSC Exams
+                    </h3>
+                    <p class="text-sm font-semibold text-brand-gold mb-3">
+                        CGL, CHSL, MTS, GD Constable
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Comprehensive coverage of Quantitative Aptitude (Arithmetic &amp; Advance Math), Reasoning, English Grammar, and Static GK.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100">
+                    <a href="#admission-form" onclick="prefillCourse('SSC (CGL, CHSL, MTS, GD)')" class="w-full inline-flex items-center justify-between text-sm font-bold text-brand-blue group-hover:text-brand-gold transition-colors">
+                        <span>Syllabus &amp; Fee Inquiry</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Course Card 3: Railway -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-brand-amber transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-brand-blue text-brand-amber flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-train-subway"></i>
+                    </div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-brand-blue px-2.5 py-1 rounded mb-2">
+                        CBT-1 &amp; CBT-2 Special
+                    </span>
+                    <h3 class="font-heading font-extrabold text-xl text-brand-blue mb-2">
+                        Railway Exams
+                    </h3>
+                    <p class="text-sm font-semibold text-brand-gold mb-3">
+                        RRB NTPC, Group D, ALP &amp; Tech
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Focused classes on General Science (Physics, Chemistry, Bio), NCERT-based concepts, Mathematics, and Current Affairs.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100">
+                    <a href="#admission-form" onclick="prefillCourse('Railway (NTPC, Group D, ALP)')" class="w-full inline-flex items-center justify-between text-sm font-bold text-brand-blue group-hover:text-brand-gold transition-colors">
+                        <span>Syllabus &amp; Fee Inquiry</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Course Card 4: JSSC & Jharkhand State Exams -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-brand-amber transition-all duration-300 flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-brand-blue text-brand-amber flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-brand-gold px-2.5 py-1 rounded mb-2">
+                        State Level Special
+                    </span>
+                    <h3 class="font-heading font-extrabold text-xl text-brand-blue mb-2">
+                        JSSC &amp; State Exams
+                    </h3>
+                    <p class="text-sm font-semibold text-brand-gold mb-3">
+                        JSSC CGL, Police, Clerk &amp; State Exams
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        In-depth Jharkhand GK, History, Culture, Geography, Regional Paper guidance, and full-length state exam test series.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100">
+                    <a href="#admission-form" onclick="prefillCourse('JSSC & Jharkhand State Exams')" class="w-full inline-flex items-center justify-between text-sm font-bold text-brand-blue group-hover:text-brand-gold transition-colors">
+                        <span>Syllabus &amp; Fee Inquiry</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. BRANCHES & ONLINE ADMISSION ENQUIRY SECTION -->
+    <section id="branches" class="bg-brand-light py-16 sm:py-24 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column: Our Ranchi Branches -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-brand-gold font-bold text-xs sm:text-sm uppercase tracking-widest">Visit Our Centers</span>
+                        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-blue mt-2">
+                            Our Branches in Ranchi
+                        </h2>
+                        <p class="text-slate-600 mt-3 text-base">
+                            Walk in for free career counseling, fee structure details, or to attend a free demo lecture at either of our Ranchi centers.
+                        </p>
+                    </div>
+
+                    <!-- Branch 1: Main Branch -->
+                    <div class="bg-white rounded-2xl p-6 border-l-4 border-brand-amber shadow-md">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue text-brand-amber flex items-center justify-center text-xl shrink-0 mt-1">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-heading font-bold text-xl text-brand-blue">Main Branch — Lalpur</h3>
+                                    <span class="bg-brand-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">Head Center</span>
+                                </div>
+                                <p class="text-slate-700 font-medium text-sm sm:text-base">
+                                    <i class="fa-solid fa-location-dot text-brand-gold mr-1.5"></i>
+                                    303, 3rd Floor, Hariom Tower, Lalpur, Ranchi
+                                </p>
+                                <p class="text-xs sm:text-sm text-slate-500">
+                                    <i class="fa-regular fa-clock text-brand-blue mr-1.5"></i>
+                                    Mon – Sat: 7:00 AM – 7:00 PM | Sun: Weekly Mock Test
+                                </p>
+                                <div class="pt-2">
+                                    <a href="#admission-form" onclick="prefillBranch('Main Branch: 303, 3rd Floor, Hariom Tower, Lalpur, Ranchi')" class="text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-gold inline-flex items-center gap-1.5">
+                                        <span>Inquire for Lalpur Branch</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch 2: Second Branch -->
+                    <div class="bg-white rounded-2xl p-6 border-l-4 border-brand-blue shadow-md">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-brand-blue flex items-center justify-center text-xl shrink-0 mt-1">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-heading font-bold text-xl text-brand-blue">Second Branch — Simaliya</h3>
+                                    <span class="bg-amber-100 text-brand-gold text-[11px] font-bold px-2.5 py-0.5 rounded-full">Ranchi Center</span>
+                                </div>
+                                <p class="text-slate-700 font-medium text-sm sm:text-base">
+                                    <i class="fa-solid fa-location-dot text-brand-gold mr-1.5"></i>
+                                    Simaliya, Ranchi
+                                </p>
+                                <p class="text-xs sm:text-sm text-slate-500">
+                                    <i class="fa-regular fa-clock text-brand-blue mr-1.5"></i>
+                                    Mon – Sat: 7:00 AM – 7:00 PM | Sun: Weekly Mock Test
+                                </p>
+                                <div class="pt-2">
+                                    <a href="#admission-form" onclick="prefillBranch('Second Branch: Simaliya, Ranchi')" class="text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-gold inline-flex items-center gap-1.5">
+                                        <span>Inquire for Simaliya Branch</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Working Online Admission Enquiry Form -->
+                <div id="admission-form" class="lg:col-span-6 scroll-mt-24">
+                    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                        <!-- Form Header -->
+                        <div class="bg-brand-blue px-6 sm:px-8 py-6 text-white border-b-4 border-brand-amber">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-heading font-extrabold text-2xl">Online Admission Enquiry</h3>
+                                    <p class="text-slate-300 text-sm mt-1">Get instant batch timings, fee details &amp; free demo pass on WhatsApp.</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl shrink-0">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Body -->
+                        <form id="whatsappAdmissionForm" class="p-6 sm:p-8 space-y-5">
+                            <!-- Student Full Name -->
+                            <div>
+                                <label for="studentName" class="block text-sm font-bold text-brand-blue mb-1.5">
+                                    Student Full Name <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="studentName" name="studentName" required placeholder="Enter your full name"
+                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-amber focus:border-brand-blue transition-all">
+                                </div>
+                            </div>
+
+                            <!-- Select Course -->
+                            <div>
+                                <label for="selectedCourse" class="block text-sm font-bold text-brand-blue mb-1.5">
+                                    Select Target Course <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </span>
+                                    <select id="selectedCourse" name="selectedCourse" required
+                                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-slate-800 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-amber focus:border-brand-blue transition-all">
+                                        <option value="" disabled selected>-- Choose Your Course --</option>
+                                        <option value="Bank (IBPS, SBI, RRB)">Bank (IBPS, SBI, RRB)</option>
+                                        <option value="SSC (CGL, CHSL, MTS, GD)">SSC (CGL, CHSL, MTS, GD)</option>
+                                        <option value="Railway (NTPC, Group D, ALP)">Railway (NTPC, Group D, ALP)</option>
+                                        <option value="JSSC & Jharkhand State Exams">JSSC &amp; Jharkhand State Exams</option>
+                                        <option value="Combined Foundation Batch (Bank + SSC + Railway)">Combined Foundation Batch (Bank + SSC + Railway)</option>
+                                        <option value="Free Demo Class">Free Demo Class</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Select Preferred Branch -->
+                            <div>
+                                <label for="selectedBranch" class="block text-sm font-bold text-brand-blue mb-1.5">
+                                    Preferred Ranchi Branch <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <select id="selectedBranch" name="selectedBranch" required
+                                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-slate-800 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-amber focus:border-brand-blue transition-all">
+                                        <option value="" disabled selected>-- Select Branch Location --</option>
+                                        <option value="Main Branch: 303, 3rd Floor, Hariom Tower, Lalpur, Ranchi">Main Branch: 303, 3rd Floor, Hariom Tower, Lalpur, Ranchi</option>
+                                        <option value="Second Branch: Simaliya, Ranchi">Second Branch: Simaliya, Ranchi</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit"
+                                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-base py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Send Enquiry on WhatsApp</span>
+                            </button>
+
+                            <p class="text-xs text-center text-slate-500 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-brand-blue"></i>
+                                Clicking submit will open WhatsApp with your pre-filled admission inquiry.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-brand-blue text-slate-300 pt-14 pb-8 border-t-4 border-brand-amber">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+                
+                <!-- Col 1: Institute Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-brand-amber flex items-center justify-center text-brand-blue">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-heading font-extrabold text-xl text-white block leading-none">
+                                Gyanish Academy
+                            </span>
+                            <span class="text-xs text-amber-300 block mt-1">
+                                (Formerly Incredible Academy)
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        4.9★ Google Rated Coaching Institute in Ranchi dedicated to empowering aspirants for Bank, SSC, Railway, and JSSC &amp; Jharkhand State competitive examinations.
+                    </p>
+                </div>
+
+                <!-- Col 2: Courses -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4 uppercase tracking-wider">Courses</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#courses" class="hover:text-brand-amber transition-colors"><i class="fa-solid fa-angle-right text-brand-amber mr-2"></i>Bank (IBPS, SBI, RRB)</a></li>
+                        <li><a href="#courses" class="hover:text-brand-amber transition-colors"><i class="fa-solid fa-angle-right text-brand-amber mr-2"></i>SSC (CGL, CHSL, MTS, GD)</a></li>
+                        <li><a href="#courses" class="hover:text-brand-amber transition-colors"><i class="fa-solid fa-angle-right text-brand-amber mr-2"></i>Railway (NTPC, Group D, ALP)</a></li>
+                        <li><a href="#courses" class="hover:text-brand-amber transition-colors"><i class="fa-solid fa-angle-right text-brand-amber mr-2"></i>JSSC &amp; Jharkhand State Exams</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-brand-amber transition-colors">Home &amp; Live Notices</a></li>
+                        <li><a href="#why-us" class="hover:text-brand-amber transition-colors">Weekly Mock Tests</a></li>
+                        <li><a href="#branches" class="hover:text-brand-amber transition-colors">Our Ranchi Centers</a></li>
+                        <li><a href="#admission-form" class="hover:text-brand-amber transition-colors">Book Free Demo Class</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Ranchi Addresses -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4 uppercase tracking-wider">Our Branches</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-amber mt-1"></i>
+                            <span><strong>Main Branch:</strong> 303, 3rd Floor, Hariom Tower, Lalpur, Ranchi</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-amber mt-1"></i>
+                            <span><strong>Second Branch:</strong> Simaliya, Ranchi</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Credit Line -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                <p>
+                    &copy; <span id="currentYear"></span> Gyanish Academy (Formerly Incredible Academy). All Rights Reserved.
+                </p>
+                <p class="text-center sm:text-right">
+                    Demo Preview Designed by <a href="https://shivgangawebmaker.online" target="_blank" rel="noopener noreferrer" class="text-brand-amber font-semibold hover:underline">Shivganga Web Maker (https://shivgangawebmaker.online)</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FUNCTIONALITY -->
+    <script>
+        // Set dynamic current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Helper functions to pre-select Course or Branch when clicking card/branch links
+        function prefillCourse(courseValue) {
+            const courseSelect = document.getElementById('selectedCourse');
+            if (courseSelect) {
+                courseSelect.value = courseValue;
+            }
+        }
+
+        function prefillBranch(branchValue) {
+            const branchSelect = document.getElementById('selectedBranch');
+            if (branchSelect) {
+                branchSelect.value = branchValue;
+            }
+        }
+
+        // WhatsApp Admission Form Submission Handler
+        document.getElementById('whatsappAdmissionForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+            const course = document.getElementById('selectedCourse').value;
+            const branch = document.getElementById('selectedBranch').value;
+
+            if (!name || !course || !branch) {
+                alert('Please fill in your Name, Course, and Preferred Branch.');
+                return;
+            }
+
+            // Institute WhatsApp Number (Replace with official institute WhatsApp number with country code)
+            const whatsappNumber = '919876543210';
+
+            // Construct pre-filled inquiry message
+            const message = `Hello Gyanish Academy (Formerly Incredible Academy),\n\nI would like to inquire about admission / a free demo class. Here are my details:\n\n*Student Name:* ${name}\n*Course Interested:* ${course}\n*Preferred Branch:* ${branch}\n\nPlease share batch timings and fee details.`;
+
+            // Encode message and open WhatsApp URL
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
